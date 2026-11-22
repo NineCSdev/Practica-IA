@@ -1,0 +1,1 @@
+# lee el metro.json y crea el grafo de networkx
