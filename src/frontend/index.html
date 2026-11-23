@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- Para que se ajuste en los móviles -->
+  <title>Pantalla carga</title>
+  <style>
+    body {
+
+      margin: 0;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden; /* para asegurar que no haya barras de desplazamiento */
+      background: 
+        linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.85)), /* degradado del fondo, se puede quitar sino, hay que verlo terminado*/
+        url("https://cdn.pixabay.com/photo/2014/09/23/22/18/monterrey-458224_1280.jpg") center / cover no-repeat; 
+    }
+
+    .escena {
+    position: relative; /* Para ajsutar el punto de inicio de dibujar */
+    width: 420px; /* El recorrido del tren */
+    max-width: 90vw; /* flexible, para los móviles, se puede quitar */
+    height: 90px; /* altura de la escena */
+    overflow: hidden;
+    border-bottom: 4px solid #334155; /* la vía del tren (no se mueve, por eso la pongo aquí, para que se quede fija) */
+    }
+  </style>
+</head>
+<body>
+
+<div class="escena" id="escena"></div> <!-- Para meter el tren y el porcentaje -->
+  
+</body>
+</html>
+
+

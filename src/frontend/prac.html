@@ -2,38 +2,36 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- Para que se ajuste en los móviles -->
   <title>Fondo tamaño original</title>
   <style>
     body {
 
       margin: 0;
-      height: 100vh;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-
+      overflow: hidden; /* para asegurar que no haya barras de desplazamiento */
       background: 
-      url("https://cdn.pixabay.com/photo/2014/09/23/22/18/monterrey-458224_1280.jpg") center / cover no-repeat; 
+        linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.85)), /* degradado del fondo, se puede quitar sino, hay que verlo terminado*/
+        url("https://cdn.pixabay.com/photo/2014/09/23/22/18/monterrey-458224_1280.jpg") center / cover no-repeat; 
     }
     .logo{
       position: absolute;
       top: 10px;
       left: 10px;
-      width: 100px;
+      width: 70px;
       height: auto;
     }
+    
+    
   </style>
 </head>
 <body>
   <img src = "https://movilidadmonterrey.com/wp-content/uploads/2023/05/Logo_Metrorrey_240x240.png" class="logo">
-  <script>
-  const img = new Image();
-    img.src = "https://cdn.pixabay.com/photo/2014/09/23/22/18/monterrey-458224_1280.jpg";
-    img.onload = () => {
-      document.body.style.width = img.naturalWidth + "px";
-      document.body.style.height = img.naturalHeight + "px";
-    };
-</script>
 </body>
 </html>
+
+
