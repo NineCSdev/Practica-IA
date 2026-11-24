@@ -19,6 +19,15 @@
         url("https://cdn.pixabay.com/photo/2014/09/23/22/18/monterrey-458224_1280.jpg") center / cover no-repeat; 
     }
 
+    
+    .logo{
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 70px;
+      height: auto;
+    }
+
     .escena {
     position: relative; /* Para ajsutar el punto de inicio de dibujar */
     width: 420px; /* El recorrido del tren */
@@ -35,7 +44,7 @@
   border: 6px solid #64748b;/*La parte gris del tunel*/
   border-bottom: none;/*para esconder el lado bajo de la figura (borrar y poner para verlo)*/
   border-radius: 28px 28px 0 0;/*hacer redondas las esquinas*/
-  z-index: 3;/*para que el tren 'pase por debajo'*/
+  z-index: 1;/*para que el tren 'pase por debajo'*/
 }
 .tunel.izq { left: -30px; }
 .tunel.der { right: -30px; }/*para cada lado del tunel*/
@@ -59,16 +68,37 @@
   display: flex;/*para que los trenes no se pongan en columna*/
   gap: 4px;/*separación entre vagones*/
   z-index: 2;/*la capa del tren*/
-  transform: translateX(-170px);/*desde donde 'empiezan a moverse'*/
+  transform: translateX(-190px);/*desde donde 'empiezan a moverse'*/
 }
-    
-    .logo{
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      width: 70px;
-      height: auto;
-    }
+
+    .vagon {
+  position: relative;/*Para facilitar el diseño de cada vagon*/
+  width: 50px;/*Las medidas de los vagones*/
+  height: 26px;
+  background: #f1f5f9;
+  border-radius: 4px;
+  border-bottom: 6px solid #f97316;/*la parte naranja del vagón*/
+}
+    .vagon::before {
+  content: "";/*al parecer hay que ponerlo para que vaya*/
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  right: 6px;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,/*línea horizontal*/
+    #1e293b 0 10px,/*para que se hagan varias ventanas*/
+    transparent 10px 14px
+  );
+  border-radius: 3px;
+}
+
+.vagon.primer {
+  border-top-right-radius: 18px;/*Redondear el primer vagon*/
+  border-bottom-right-radius: 8px;
+  box-shadow: 16px 3px 20px rgba(253, 224, 71, 0.45);/*la luz del principio*/
+}
     
   </style>
 </head>
@@ -82,7 +112,7 @@
   <div class="tren" id="tren"><!--Para coger el tren entero-->
   <div class="vagon"></div><!--Los vagones en orden-->
   <div class="vagon"></div>
-  <div class="vagon frente"></div>
+  <div class="vagon primer"></div>
   </div>
 
   <div class="fondo-tunel der"></div>
