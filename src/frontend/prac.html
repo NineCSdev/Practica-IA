@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- Para que se ajuste en los móviles -->
   <title>Fondo tamaño original</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&display=swap" rel="stylesheet">
   <style>
     body {
 
@@ -22,8 +24,96 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      width: 70px;
+      width: 50px;
       height: auto;
+    }
+    .reloj{
+      position: absolute;
+      top: 20px;
+      right: 10px;
+      font-size: 24px;
+      color: rgb(9, 114, 250);
+      font-family: 'Orbitron', monospace;
+    }
+    .titulo{
+      position: absolute;
+      top: 35px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 35px;
+      color: rgb(9, 114, 250);
+      font-family: 'BBH Bogle', sans-serif;
+    }
+    .lineah{
+      position: absolute;
+      top: 70px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: rgb(9, 114, 250);
+      margin: 0;
+    }
+    .lineav1{
+      position: absolute;
+      top: 70px;
+      bottom: 0;
+      left: 25%;
+      width: 2px;
+      background-color: rgb(9, 114, 250);
+    }
+    .lineav2{
+      position: absolute;
+      top: 70px;
+      bottom: 0;
+      left: 75%;
+      width: 2px;
+      background-color: rgb(9, 114, 250);
+    }
+    .recuadro1{
+      position: absolute;
+      top: 90px;
+      left: 10px;
+      width: 200px;
+      height: 380px;
+      border: 2px solid rgb(9, 114, 250,0.4);
+      border-radius: 16px;
+      padding: 20px;
+      color: rgb(245, 18, 18);
+      font-size: 25px;
+      font-family: 'BBH Bogle', sans-serif;
+      box-sizing: border-box;
+      backdrop-filter: blur(10px);
+    }
+    .recuadro2{
+      position: absolute;
+      top: 90px;
+      right: 10px;
+      width: 200px;
+      height: 380px;
+      border: 2px solid rgb(9, 114, 250,0.4);
+      border-radius: 16px;
+      padding: 20px;
+      color: rgb(245, 18, 18);
+      font-size: 25px;
+      font-family: 'BBH Bogle', sans-serif;
+      box-sizing: border-box;
+      backdrop-filter: blur(10px);
+      padding-top: -50px;
+    }
+    .recuadromap{
+      position: absolute;
+      top: 90px;
+      left: 230;
+      width: 400px;
+      height: 380px;
+      border: 2px solid rgb(9, 114, 250,0.4);
+      border-radius: 16px;
+      padding: 20px;
+      color: rgb(245, 18, 18);
+      font-size: 25px;
+      font-family: 'BBH Bogle', sans-serif;
+      box-sizing: border-box;
+      backdrop-filter: blur(10px);
     }
     
     
@@ -31,6 +121,23 @@
 </head>
 <body>
   <img src = "https://movilidadmonterrey.com/wp-content/uploads/2023/05/Logo_Metrorrey_240x240.png" class="logo">
+  <div class="titulo">¡BIENVENIDO AL METRORREY!</div>
+  <div class="reloj"></div>
+  <div class="lineah"></div>
+  <div class="lineav1"></div>
+  <div class="lineav2"></div>
+  <div class="recuadro1">AVISOS</div>
+  <div class="recuadro2">RUTAS</div>
+  <div class="recuadromap">MAPA</div>
+  <script>
+    function reloj() {
+      const now = new Date();
+      const horamej= now.toLocaleTimeString('es-MX', { timeZone: 'America/Monterrey', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+      document.querySelector('.reloj').textContent = horamej;
+    }
+    reloj();
+    setInterval(reloj, 1000);
+  </script>
 </body>
 </html>
 
