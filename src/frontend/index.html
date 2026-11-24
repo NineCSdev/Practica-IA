@@ -27,6 +27,41 @@
     overflow: hidden;
     border-bottom: 4px solid #334155; /* la vía del tren (no se mueve, por eso la pongo aquí, para que se quede fija) */
     }
+.tunel {
+  position: absolute;/* el tunel tiene que ir por encima de la escena, pero con las medidas de escena*/
+  bottom: 0;
+  width: 50px;
+  height: 53px;/*Los límites del tunel*/
+  border: 6px solid #64748b;/*La parte gris del tunel*/
+  border-bottom: none;/*para esconder el lado bajo de la figura (borrar y poner para verlo)*/
+  border-radius: 28px 28px 0 0;/*hacer redondas las esquinas*/
+  z-index: 3;/*para que el tren 'pase por debajo'*/
+}
+.tunel.izq { left: -30px; }
+.tunel.der { right: -30px; }/*para cada lado del tunel*/
+
+.fondo-tunel {/*lo mismo que el borde, pero con lo oscuro del tunel*/
+  position: absolute;
+  bottom: 0;
+  width: 44px;
+  height: 50px;
+  background: #020617;
+  border-radius: 28px 28px 0 0;
+  z-index: 1;
+}
+.fondo-tunel.izq { left: -22px; }
+.fondo-tunel.der { right: -22px; }
+
+.tren {
+  position: absolute;/*Lo ajusta a escena*/
+  bottom: 4px;/*para que esté encima de la 'vía'*/
+  left: 0;
+  display: flex;/*para que los trenes no se pongan en columna*/
+  gap: 4px;/*separación entre vagones*/
+  z-index: 2;/*la capa del tren*/
+  transform: translateX(-170px);/*desde donde 'empiezan a moverse'*/
+}
+    
     .logo{
       position: absolute;
       top: 10px;
@@ -39,7 +74,21 @@
 </head>
 <body>
 <img src = "https://movilidadmonterrey.com/wp-content/uploads/2023/05/Logo_Metrorrey_240x240.png" class="logo">
-<div class="escena" id="escena"></div> <!-- Para meter el tren y el porcentaje -->
+<div class="escena" id="escena">
+  
+  <div class="fondo-tunel izq"></div>
+  <div class="tunel izq"></div><!--Crea el tunel izquierdo-->
+  
+  <div class="tren" id="tren"><!--Para coger el tren entero-->
+  <div class="vagon"></div><!--Los vagones en orden-->
+  <div class="vagon"></div>
+  <div class="vagon frente"></div>
+  </div>
+
+  <div class="fondo-tunel der"></div>
+  <div class="tunel der"></div><!--Crea el tunel derecho-->
+
+</div> <!-- Para meter el tren y el porcentaje -->
   
 </body>
 </html>
