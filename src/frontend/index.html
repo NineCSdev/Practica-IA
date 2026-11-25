@@ -6,7 +6,6 @@
   <title>Pantalla carga</title>
   <style>
     body {
-
       margin: 0;
       height: 100dvh;
       display: flex;
@@ -14,13 +13,12 @@
       align-items: center;
       justify-content: center;
       overflow: hidden; /* para asegurar que no haya barras de desplazamiento */
-      background: 
-        linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.85)), /* degradado del fondo, se puede quitar sino, hay que verlo terminado*/
-        url("https://cdn.pixabay.com/photo/2014/09/23/22/18/monterrey-458224_1280.jpg") center / cover no-repeat; 
+      background:
+        linear-gradient(rgba(15, 23, 42, 0.30), rgba(15, 23, 42, 0.55)), /* antes 0.72 y 0.85, ahora se nota más la foto */
+        url("https://cdn.pixabay.com/photo/2014/09/23/22/18/monterrey-458224_1280.jpg") center / cover no-repeat;
     }
 
-    
-    .logo{
+    .logo {
       position: absolute;
       top: 10px;
       left: 10px;
@@ -29,96 +27,163 @@
     }
 
     .escena {
-    position: relative; /* Para ajsutar el punto de inicio de dibujar */
-    width: 420px; /* El recorrido del tren */
-    max-width: 90vw; /* flexible, para los móviles, se puede quitar */
-    height: 90px; /* altura de la escena */
-    overflow: hidden;
-    border-bottom: 4px solid #334155; /* la vía del tren (no se mueve, por eso la pongo aquí, para que se quede fija) */
+      position: relative; /* Para ajustar el punto de inicio de dibujar */
+      width: 420px; /* El recorrido del tren */
+      max-width: 90vw; /* flexible, para los móviles */
+      height: 90px; /* altura de la escena */
+      overflow: hidden;
+      /* la vía ahora es un degradado, así se va apagando hacia los lados */
+      border-bottom: 4px solid #475569;
+      /* esto difumina los bordes de la escena (túneles incluidos), así no se ven cortados a lo bruto */
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
     }
-.tunel {
-  position: absolute;/* el tunel tiene que ir por encima de la escena, pero con las medidas de escena*/
-  bottom: 0;
-  width: 50px;
-  height: 53px;/*Los límites del tunel*/
-  border: 6px solid #64748b;/*La parte gris del tunel*/
-  border-bottom: none;/*para esconder el lado bajo de la figura (borrar y poner para verlo)*/
-  border-radius: 28px 28px 0 0;/*hacer redondas las esquinas*/
-  z-index: 1;/*para que el tren 'pase por debajo'*/
-}
-.tunel.izq { left: -30px; }
-.tunel.der { right: -30px; }/*para cada lado del tunel*/
 
-.fondo-tunel {/*lo mismo que el borde, pero con lo oscuro del tunel*/
-  position: absolute;
-  bottom: 0;
-  width: 44px;
-  height: 50px;
-  background: #020617;
-  border-radius: 28px 28px 0 0;
-  z-index: 1;
-}
-.fondo-tunel.izq { left: -22px; }
-.fondo-tunel.der { right: -22px; }
+    .tunel {
+      position: absolute; /* el túnel va por encima de la escena, con las medidas de la escena */
+      bottom: 0;
+      width: 50px;
+      height: 53px; /* Los límites del túnel */
+      border: 6px solid rgba(148, 163, 184, 0.55); /* gris semitransparente, más suave que antes */
+      border-bottom: none; /* para esconder el lado bajo de la figura */
+      border-radius: 28px 28px 0 0; /* hacer redondas las esquinas */
+      box-shadow: 0 0 14px rgba(148, 163, 184, 0.25); /* un pequeño brillo para que no parezca pegado */
+      z-index: 1; /* para que el tren 'pase por debajo' */
+    }
+    .tunel.izq { left: -30px; }
+    .tunel.der { right: -30px; } /* para cada lado del túnel */
 
-.tren {
-  position: absolute;/*Lo ajusta a escena*/
-  bottom: 4px;/*para que esté encima de la 'vía'*/
-  left: 0;
-  display: flex;/*para que los trenes no se pongan en columna*/
-  gap: 4px;/*separación entre vagones*/
-  z-index: 2;/*la capa del tren*/
-  transform: translateX(-190px);/*desde donde 'empiezan a moverse'*/
-}
+    .fondo-tunel { /* lo mismo que el borde, pero con lo oscuro del túnel */
+      position: absolute;
+      bottom: 0;
+      width: 44px;
+      height: 50px;
+      /* degradado: muy oscuro dentro y más claro hacia la boca, parece que tiene profundidad */
+      background: radial-gradient(ellipse at 50% 100%, #1e293b 0%, #020617 70%);
+      border-radius: 28px 28px 0 0;
+      z-index: 1;
+    }
+    .fondo-tunel.izq { left: -22px; }
+    .fondo-tunel.der { right: -22px; }
+
+    .tren {
+      position: absolute; /* Lo ajusta a escena */
+      bottom: 4px; /* para que esté encima de la 'vía' */
+      left: 0;
+      display: flex; /* para que los vagones no se pongan en columna */
+      gap: 3px; /* separación entre vagones */
+      z-index: 2; /* la capa del tren */
+      transform: translateX(-190px); /* desde donde 'empiezan a moverse' */
+    }
 
     .vagon {
-  position: relative;/*Para facilitar el diseño de cada vagon*/
-  width: 50px;/*Las medidas de los vagones*/
-  height: 26px;
-  background: #f1f5f9;
-  border-radius: 4px;
-  border-bottom: 6px solid #f97316;/*la parte naranja del vagón*/
-}
-    .vagon::before {
-  content: "";/*al parecer hay que ponerlo para que vaya*/
-  position: absolute;
-  top: 5px;
-  left: 6px;
-  right: 6px;
-  height: 8px;
-  background: repeating-linear-gradient(
-    90deg,/*línea horizontal*/
-    #1e293b 0 10px,/*para que se hagan varias ventanas*/
-    transparent 10px 14px
-  );
-  border-radius: 3px;
-}
+      position: relative; /* Para facilitar el diseño de cada vagón */
+      width: 50px; /* Las medidas de los vagones */
+      height: 26px;
+      background: linear-gradient(#ffffff, #cbd5e1); /* blanco arriba y gris abajo, da efecto de volumen */
+      border-radius: 6px 6px 3px 3px;
+      border-bottom: 6px solid #f97316; /* la parte naranja del vagón */
+    }
 
-.vagon.primer {
-  border-top-right-radius: 18px;/*Redondear el primer vagon*/
-  border-bottom-right-radius: 8px;
-  box-shadow: 16px 3px 20px rgba(253, 224, 71, 0.45);/*la luz del principio*/
-}
-    
+    .vagon::before { /* las ventanas, para no poner tanto <div> */
+      content: ""; /* hay que ponerlo para que se dibuje */
+      position: absolute;
+      top: 5px;
+      left: 8px;
+      right: 8px; /* 50 - 16 = 34px, que son justo 3 ventanas de 10px con 2 huecos de 4px */
+      height: 9px;
+      background: repeating-linear-gradient(
+        90deg, /* línea horizontal */
+        #1e3a5f 0 10px, /* cristal azulado en vez de negro */
+        transparent 10px 14px
+      );
+      border-radius: 3px;
+    }
+
+    .vagon::after { /* las ruedas*/
+      content: "";
+      position: absolute;
+      bottom: -9px; /* sobresalen por debajo del naranja */
+      left: 6px;
+      right: 6px;
+      height: 4px;
+      /* dos bloques oscuros, uno a cada lado del vagón */
+      background:
+        linear-gradient(#1e293b, #1e293b) left / 12px 100% no-repeat,
+        linear-gradient(#1e293b, #1e293b) right / 12px 100% no-repeat;
+      border-radius: 0 0 3px 3px;
+    }
+
+    .vagon.primer {
+      width: 56px; /* la cabina es un poco más larga */
+      border-top-right-radius: 22px; /* Redondear el primer vagón */
+      border-bottom-right-radius: 8px;
+      /* el foco amarillo y luego el degradado de siempre (el primero se dibuja encima) */
+      background:
+        radial-gradient(circle at 93% 70%, #fde047 0 2px, transparent 3px),
+        linear-gradient(#ffffff, #cbd5e1);
+      box-shadow: 14px 3px 22px rgba(253, 224, 71, 0.40); /* la luz del principio */
+    }
+
+    .vagon.primer::before {
+      right: 16px; /* para que la última ventana no se meta en la curva de la cabina */
+      left: 8px;
+    }
+
+    .porcentaje {
+      margin-top: 16px; /* separar de la vía */
+      font-family: system-ui, -apple-system, sans-serif; /* las fuentes */
+      font-size: 1.4rem; /* tamaño fijo */
+      font-weight: 700;
+      font-variant-numeric: tabular-nums; /* para que no se mueva el porcentaje */
+      color: #fb923c; /* naranja un poco más claro, se lee mejor sobre la foto */
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); /* sombra para que no se pierda con el fondo */
+    }
   </style>
 </head>
 <body>
-<img src = "https://movilidadmonterrey.com/wp-content/uploads/2023/05/Logo_Metrorrey_240x240.png" class="logo">
+<img src="https://movilidadmonterrey.com/wp-content/uploads/2023/05/Logo_Metrorrey_240x240.png" class="logo">
+
 <div class="escena" id="escena">
-  
+
   <div class="fondo-tunel izq"></div>
-  <div class="tunel izq"></div><!--Crea el tunel izquierdo-->
-  
+  <div class="tunel izq"></div><!--Crea el túnel izquierdo-->
+
   <div class="tren" id="tren"><!--Para coger el tren entero-->
-  <div class="vagon"></div><!--Los vagones en orden-->
-  <div class="vagon"></div>
-  <div class="vagon primer"></div>
+    <div class="vagon"></div><!--Los vagones en orden-->
+    <div class="vagon"></div>
+    <div class="vagon primer"></div>
   </div>
 
   <div class="fondo-tunel der"></div>
-  <div class="tunel der"></div><!--Crea el tunel derecho-->
+  <div class="tunel der"></div><!--Crea el túnel derecho-->
 
-</div> <!-- Para meter el tren y el porcentaje -->
-  
+</div> <!-- Para meter el tren-->
+<div class="porcentaje" id="texto">0%</div>
+
+<script>
+  const tren = document.getElementById("tren"); /*para usar las etiquetas*/
+  const texto = document.getElementById("texto");
+  const escena = document.getElementById("escena");
+
+  let progreso = 0; /*let para que cambie*/
+  const inicio = -190; /*el lugar de donde sale el tren*/
+
+  const intervalo = setInterval(() => {
+    progreso++; /*aumenta el progreso*/
+
+    const fin = escena.offsetWidth + 10; /*para que se vaya el tren entero*/
+    const x = inicio + ((fin - inicio) * progreso) / 100; /*regla de 3 para localizar el tren*/
+
+    tren.style.transform = `translateX(${x}px)`; /*meter los valores calculados*/
+    texto.textContent = `${progreso}%`;
+
+    if (progreso >= 100) { /*para pararlo y cambiar de pestaña*/
+      clearInterval(intervalo);
+      window.location.href = "prac.html"; /*redirige a la página principal*/
+    }
+  }, 60);
+</script>
+
 </body>
 </html>
