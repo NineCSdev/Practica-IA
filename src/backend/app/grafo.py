@@ -3,7 +3,7 @@ import json
 import math
 from pathlib import Path
 
-def a_estrella(grafo, heuristica, inicio, meta):
+def a_estrella(grafo, heuristica, inicio, meta) -> tuple[list|None, float]:
     """
     grafo: dict {nodo: {vecino: coste_arista}}
     heuristica: dict {nodo: estimacion_a_meta}
@@ -32,7 +32,6 @@ def a_estrella(grafo, heuristica, inicio, meta):
     return None, float("inf")
 
 def haversine(lat1,lon1,lat2,lon2):
-
     """
     lat1: latitud del origen
     lon1: longitud del origen
@@ -60,42 +59,68 @@ def haversine(lat1,lon1,lat2,lon2):
 
     return R * c
 
-with open(Path(__file__).resolve().parent.parent / "metro.json", "r", encoding="utf-8") as archivo:
-    datos = json.load(archivo)
-grafo = {}
+def cargar_grafo() -> tuple[dict,dict]:
+    """
+    Lee metro.json. Devuelve (grafo, coords).
+    grafo: {nodo: {vecino: peso_seg}}
+    coords: {nodo: (lat, lon)}
+    """
+    with open(Path(__file__).resolve().parent.parent / "metro.json", "r", encoding="utf-8") as archivo:
+        datos = json.load(archivo)
+    grafo = {}
+    coords = {}
+
+    # Crear todos los nodos
+    for estacion in datos["estaciones"]:
+        grafo[estacion["nombre"]] = {}
+        lat = estacion["lat"]
+        lon = estacion["lon"]
+        coords[estacion["nombre"]] = (lat,lon)
+
+    # Crear las conexiones
+    for arista in datos["aristas"]:
+        desde = arista["desde"]
+        hasta = arista["hasta"]
+        peso = arista["peso"]
+
+        grafo[desde][hasta] = peso
+        grafo[hasta][desde] = peso
+
+    return grafo, coords
+
+def calcular_heuristica(coords: dict, meta: str) -> dict:
+    """Devuelve {nodo: segundos estimados hasta meta}."""
+    VELOCIDAD_MAX_KMH = 30 # velocidad maxima que hay en algun punto del metro
+    heuristica = {}
+
+    lat_m, lon_m = coords[meta]
+    for nombre, (lat, lon) in coords.items():
+        heuristica[nombre] = (3600 * haversine(lat,lon,lat_m,lon_m))/VELOCIDAD_MAX_KMH
+    return heuristica
 
 
-inicio = "Talleres"
-meta = "Universidad"
+def calcular_ruta(grafo: dict, coords: dict, origen: str, destino: str) -> dict|None:
+    """Devuelve {"camino": [...], "coste": ...} o None si no hay camino."""
+    if origen not in coords or destino not in coords:
+        return None
 
-# Crear todos los nodos
-for estacion in datos["estaciones"]:
-    grafo[estacion["nombre"]] = {}
-    if(estacion["nombre"] == meta):
-        lat_m = estacion["lat"]
-        lon_m = estacion["lon"]
+    heuristica = calcular_heuristica(coords, destino)
 
-# Crear las conexiones
-for arista in datos["aristas"]:
-    desde = arista["desde"]
-    hasta = arista["hasta"]
-    peso = arista["peso"]
+    camino, coste = a_estrella(grafo,heuristica,origen,destino)
 
-    grafo[desde][hasta] = peso
-    grafo[hasta][desde] = peso
+    if camino is None:
+        return None
 
+    return {"camino": camino, "coste": coste}
 
-heuristica = {}
-
-for estacion in datos["estaciones"]:
-    lat = estacion["lat"]
-    lon = estacion["lon"]
-    heuristica[estacion["nombre"]] = (3600 * haversine(lat,lon,lat_m,lon_m))/30 
-
-ruta, coste = a_estrella(grafo,heuristica,inicio,meta)
-
-print("Ruta:", ruta)
-print("Coste:", coste/60)
-
-
-# lee el metro.json
+if __name__ == "__main__":
+    grafo, coords = cargar_grafo()
+    
+    inicio = "Talleres"
+    meta = "Universidad"
+    optimo = calcular_ruta(grafo, coords, inicio, meta)
+    if optimo is None:
+        print("Ruta no encontrada o origen/destino inexistente")
+    else:
+        print(f"Ruta: {optimo["camino"]}")
+        print(f"Tiempo : {optimo["coste"]/60} min")
