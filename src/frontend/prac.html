@@ -105,8 +105,8 @@
     .recuadromap{
       position: absolute;
       top: 90px;
-      left: 230;
-      width: 44%;
+      left: 26%;
+      width: 48%;
       height: 85%;
       border: 2px solid rgb(9, 114, 250,0.4);
       border-radius: 16px;
@@ -127,8 +127,8 @@
       padding: 10px;
       border: 1px solid rgb(9, 114, 250,0.4);
       border-radius: 16px;
-      background-color: rgba(255, 255, 255, 0.1);
-      color: rgb(250, 9, 9);
+      background-color: rgba(156, 143, 143, 0.1);
+      color: rgb(156, 34, 23);
       font-size: 25px;
       font-family: 'BBH Bogle', sans-serif;
       cursor: pointer;
@@ -160,15 +160,18 @@
   <div class="recuadro1">AVISOS</div>
   <div class="recuadro2">RUTAS
     <div class="botonsrut">  
-      <select id="origen" name="lista">
+      <select id="Origen" class="lista">
         <option value=""disabled selected>Origen</option>
       </select>
-      <select id="destino" name="lista">
+      <select id="Destino" class="lista">
         <option value=""disabled selected>Destino</option>
       </select>
-      <button class="boton" id="buscar">buscar</button>
-      <div id="resultado"></div>
+      <label style="font-size: 15px;color:crimson;">
+        <input id="ascensor" type="checkbox">Con ascensor
+      </label>
+      <button id="buscar" class="boton">buscar</button>
     </div>
+    <div id="resultado" style="margin-top: 20px;"></div>
   </div>
   <div class="recuadromap">MAPA</div>
   <script>
@@ -226,6 +229,35 @@
     cargarEstaciones()
     reloj();
     setInterval(reloj, 1000);
+    fetch('../backend/metro.json')
+      .then(function(res){
+        return res.json();
+      })
+      .then(function(datos){ 
+        const or = document.getElementById('Origen');
+        const des= document.getElementById('Destino');
+        for (let i = 0; i < datos.estaciones.length; i++) {
+          const nombre=datos.estaciones[i].nombre;
+          or.innerHTML += '<option value="' + nombre + '">' + nombre + '</option>';
+          des.innerHTML += '<option value="' + nombre + '">' + nombre + '</option>';
+        }
+      });
+    document.getElementById('buscar').onclick = function() {
+      const origen = document.getElementById('Origen').value;
+      const destino = document.getElementById('Destino').value;
+      const ascensor = document.getElementById('ascensor').checked;
+      if (!origen || !destino) {
+        alert('Por favor, seleccione tanto el origen como el destino.');
+        return;
+      }
+      const cajares=document.getElementById('resultado');
+      cajares.innerHTML = "<p>Ruta de <b>" + origen + "</b> a <b>" + destino + "</b></p> ";
+      if (ascensor) {
+        cajares.innerHTML += "<p>Filtro con ascensor</p>";
+      }
+    };
+      
+      
   </script>
 </body>
 </html>
