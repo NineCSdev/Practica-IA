@@ -77,6 +77,12 @@ def cargar_grafo() -> tuple[dict,dict]:
         lon = estacion["lon"]
         coords[estacion["nombre"]] = (lat,lon)
 
+    for estacion in datos["buses"]:
+        grafo[estacion["nombre"]] = {}
+        lat = estacion["lat"]
+        lon = estacion["lon"]
+        coords[estacion["nombre"]] = (lat,lon)
+
     # Crear las conexiones
     for arista in datos["aristas"]:
         desde = arista["desde"]
@@ -85,6 +91,13 @@ def cargar_grafo() -> tuple[dict,dict]:
 
         grafo[desde][hasta] = peso
         grafo[hasta][desde] = peso
+
+    for arista in datos["aristasB"]:
+        desde = arista["desde"]
+        hasta = arista["hasta"]
+        peso = arista["peso"]
+
+        grafo[desde][hasta] = peso
 
     return grafo, coords
 
@@ -116,11 +129,11 @@ def calcular_ruta(grafo: dict, coords: dict, origen: str, destino: str) -> dict|
 if __name__ == "__main__":
     grafo, coords = cargar_grafo()
     
-    inicio = "Talleres"
-    meta = "Universidad"
+    inicio = "Regina_B"
+    meta = "Mitras_B"
     optimo = calcular_ruta(grafo, coords, inicio, meta)
     if optimo is None:
         print("Ruta no encontrada o origen/destino inexistente")
     else:
-        print(f"Ruta: {optimo["camino"]}")
-        print(f"Tiempo : {optimo["coste"]/60} min")
+        print(f"Ruta: {optimo['camino']}")
+        print(f"Tiempo : {optimo['coste']/60} min")
