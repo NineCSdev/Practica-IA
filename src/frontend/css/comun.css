@@ -1,0 +1,16 @@
+body {
+  margin: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* para asegurar que no haya barras de desplazamiento */
+}
+
+.logo {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  height: auto;
+}
