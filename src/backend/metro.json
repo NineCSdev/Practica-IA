@@ -94,5 +94,36 @@
         {"desde": "Cuauhtémoc L1",  "hasta": "Cuauhtémoc L2", "peso": 300},
         {"desde": "Félix U. Gómez L1",  "hasta": "Félix U. Gómez L3", "peso": 300},
         {"desde": "General I. Zaragoza L2",  "hasta": "General I. Zaragoza L3", "peso": 300}
+    ],
+    "buses": [
+        { "nombre": "Talleres_B", "lat":25.7597, "lon": -100.3681,"ascensor": false },
+        { "nombre": "San Bernabé_B", "lat": 25.7485, "lon": -100.3618,"ascensor": false },
+        { "nombre": "Unidad Modelo_B", "lat": 25.7415, "lon": -100.3547,"ascensor": false  },
+        { "nombre": "Aztlán_B", "lat": 25.7312, "lon": -100.3466,"ascensor": false },
+        { "nombre": "Penitenciaría_B", "lat": 25.7228, "lon": -100.3424,"ascensor": false },
+        { "nombre": "Alfonso Reyes_B", "lat": 25.7157, "lon": -100.3427,"ascensor": false },
+        { "nombre": "Mitras_B", "lat": 25.7054, "lon": -100.3422,"ascensor": false },
+        { "nombre": "Edison_B", "lat": 25.6869, "lon": -100.3336,"ascensor": false },
+        { "nombre": "Central_B", "lat": 25.6871, "lon": -100.3254,"ascensor": false },
+        { "nombre": "Del Golfo_B", "lat": 25.6850, "lon": -100.3067,"ascensor": false },
+        { "nombre": "Félix U. Gómez_B", "lat": 25.6843, "lon": -100.2968,"ascensor": true},
+        { "nombre": "Parque Fundidora_B", "lat": 25.6838, "lon": -100.2884,"ascensor": false },
+        { "nombre": "Y Griega_B", "lat": 25.6830, "lon": -100.2790,"ascensor": false },
+        { "nombre": "Eloy Cavazos_B", "lat": 25.6800, "lon": -100.2642,"ascensor": true},
+        { "nombre": "Lerdo de Tejeda_B", "lat": 25.6798, "lon": -100.2528,"ascensor": false },
+        { "nombre": "Exposición_B", "lat": 25.6794, "lon": -100.2441,"ascensor": false },
+
+        { "nombre": "San Nicolás_B", "lat":25.7532, "lon": -100.2986,"ascensor": true},
+        { "nombre": "Anáhuac_B", "lat":25.7398, "lon":  -100.3028,"ascensor": true },
+        { "nombre": "Universidad_B", "lat":25.7251, "lon": -100.3084,"ascensor": true },
+        {"desde": "Regina_B",  "hasta": "General Anaya", "peso": 150},
+        { "nombre": "Cuauhtémoc_B", "lat": 25.6862, "lon": -100.3168,"ascensor": false },
+        { "nombre": "Alameda_B", "lat":25.6765, "lon": -100.3182,"ascensor": false },
+        { "nombre": "Fundadores_B", "lat":25.6723, "lon": -100.3188,"ascensor": false },
+        
+        {"nombre": "Hospital Metropolitano_B", "lat": 25.7149, "lon":-100.2733,"ascensor": true },
+        {"nombre": "Ruiz Cortines_B", "lat": 25.7034, "lon": -100.2887,"ascensor": true},
+        {"nombre": "Colonia Obrera_B", "lat": 25.6784, "lon": -100.2978,"ascensor": true },
+        {"nombre": "Santa Lucía_B", "lat": 25.6705, "lon": -100.2987,"ascensor": true }
     ]
 }
