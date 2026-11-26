@@ -1,0 +1,134 @@
+body {
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.85)), /* degradado del fondo, se puede quitar sino, hay que verlo terminado*/
+    url("https://cdn.pixabay.com/photo/2014/09/23/22/18/monterrey-458224_1280.jpg") center / cover no-repeat;
+}
+.logo{
+  width: 50px;
+}
+.reloj{
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  font-size: 24px;
+  color: rgb(9, 114, 250);
+  font-family: 'Orbitron', monospace; 
+  width: 100px;
+  text-align: right;
+}
+.titulo{
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 35px;
+  color: rgb(9, 114, 250);
+  font-family: 'BBH Bogle', sans-serif;
+}
+.lineah{
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: rgb(9, 114, 250);
+  margin: 0;
+}
+.lineav1{
+  position: absolute;
+  top: 70px;
+  bottom: 0;
+  left: 25%;
+  width: 2px;
+  background-color: rgb(9, 114, 250);
+}
+.lineav2{
+  position: absolute;
+  top: 70px;
+  bottom: 0;
+  left: 75%;
+  width: 2px;
+  background-color: rgb(9, 114, 250);
+}
+.recuadro1{
+  position: absolute;
+  top: 90px;
+  left: 10px;
+  width: 22%;
+  height: 85%;
+  border: 2px solid rgb(9, 114, 250,0.4);
+  border-radius: 16px;
+  padding: 20px;
+  color: rgb(245, 18, 18);
+  font-size: 25px;
+  font-family: 'BBH Bogle', sans-serif;
+  box-sizing: border-box;
+  backdrop-filter: blur(10px);
+}
+.recuadro2{
+  position: absolute;
+  top: 90px;
+  right: 10px;
+  width: 22%;
+  height: 85%;
+  border: 2px solid rgb(9, 114, 250,0.4);
+  border-radius: 16px;
+  padding: 20px;
+  color: rgb(245, 18, 18);
+  font-size: 25px;
+  font-family: 'BBH Bogle', sans-serif;
+  box-sizing: border-box;
+  backdrop-filter: blur(10px);
+  padding-top: -50px;
+}
+.recuadromap{
+  position: absolute;
+  top: 90px;
+  left: 26%;
+  width: 48%;
+  height: 85%;
+  border: 2px solid rgb(9, 114, 250,0.4);
+  border-radius: 16px;
+  padding: 20px;
+  color: rgb(245, 18, 18);
+  font-size: 25px;
+  font-family: 'BBH Bogle', sans-serif;
+  box-sizing: border-box;
+  backdrop-filter: blur(10px);
+}
+.botonsrut{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+.lista{
+  padding: 10px;
+  border: 1px solid rgb(9, 114, 250,0.4);
+  border-radius: 16px;
+  background-color: rgba(156, 143, 143, 0.1);
+  color: rgb(156, 34, 23);
+  font-size: 25px;
+  font-family: 'BBH Bogle', sans-serif;
+  cursor: pointer;
+}
+.boton{
+  padding: 10px;
+  border: 1px solid rgb(9, 114, 250,0.4);
+  border-radius: 16px;
+  background-color: rgba(75, 94, 214, 0.1);
+  color: rgb(250, 9, 9);
+  font-size: 25px;
+  font-family: 'BBH Bogle', sans-serif;
+  cursor: pointer;
+}
+.boton:hover{
+  background-color: rgba(255, 255, 255, 0.2);
+}
+.check-ascensor{
+  font-size: 15px;
+  color: crimson;
+}
+#resultado{
+  margin-top: 20px;
+}
