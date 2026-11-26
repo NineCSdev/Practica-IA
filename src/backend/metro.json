@@ -96,7 +96,7 @@
         {"desde": "General I. Zaragoza L2",  "hasta": "General I. Zaragoza L3", "peso": 300}
     ],
     "buses": [
-        { "nombre": "Talleres_B", "lat":25.7597, "lon": -100.3681 },
+        { "nombre": "Talleres_B", "lat":25.7597, "lon": -100.3681  },
         { "nombre": "San Bernabé_B", "lat": 25.7485, "lon": -100.3618 },
         { "nombre": "Unidad Modelo_B", "lat": 25.7415, "lon": -100.3547},
         { "nombre": "Aztlán_B", "lat": 25.7312, "lon": -100.3466 },
