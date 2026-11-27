@@ -59,11 +59,11 @@ def haversine(lat1,lon1,lat2,lon2):
 
     return R * c
 
-def cargar_grafo() -> tuple[dict,dict]:
+def cargar_grafo(dis) -> tuple[dict,dict]:
     """
     Lee metro.json. Devuelve (grafo, coords).
     grafo: {nodo: {vecino: peso_seg}}
-    coords: {nodo: (lat, lon)}
+    coords: {nodo: (tipo,(lat, lon))}
     """
     with open(Path(__file__).resolve().parent.parent / "metro.json", "r", encoding="utf-8") as archivo:
         datos = json.load(archivo)
@@ -75,21 +75,22 @@ def cargar_grafo() -> tuple[dict,dict]:
         grafo[estacion["nombre"]] = {}
         lat = estacion["lat"]
         lon = estacion["lon"]
-        coords[estacion["nombre"]] = (lat,lon)
+        coords[estacion["nombre"]] = (0,(lat,lon))
 
     for estacion in datos["buses"]:
         grafo[estacion["nombre"]] = {}
         lat = estacion["lat"]
         lon = estacion["lon"]
-        coords[estacion["nombre"]] = (lat,lon)
+        coords[estacion["nombre"]] = (1,(lat,lon))
 
     for estacion in datos["intermedios"]:
         grafo[estacion["nombre"]] = {}
         lat = estacion["lat"]
         lon = estacion["lon"]
-        coords[estacion["nombre"]] = (lat,lon)
+        coords[estacion["nombre"]] = (2,(lat,lon))
 
     # Crear las conexiones
+
     for arista in datos["aristas"]:
         desde = arista["desde"]
         hasta = arista["hasta"]
@@ -105,23 +106,60 @@ def cargar_grafo() -> tuple[dict,dict]:
 
         grafo[desde][hasta] = peso
 
-    for arista in datos["aristasP"]:
-        desde = arista["desde"]
-        hasta = arista["hasta"]
-        peso = arista["peso"]   
-        grafo[desde][hasta] = peso
-        grafo[hasta][desde] = peso
+    if(dis):
+        for arista in datos["aristasC"]:
+            if(arista["accesible"]):
+                
+                desde = arista["desde"]
+                hasta = arista["hasta"]
+                peso = arista["peso"]
+
+                grafo[desde][hasta] = peso
+
+
+        for arista in datos["aristasP"]:
+            if(arista["accesible"]):
+                desde = arista["desde"]
+                hasta = arista["hasta"]
+                peso = arista["peso"]   
+                grafo[desde][hasta] = peso
+                grafo[hasta][desde] = peso
+    else:
+
+        for arista in datos["aristasC"]:
+            desde = arista["desde"]
+            hasta = arista["hasta"]
+            peso = arista["peso"]
+    
+            grafo[desde][hasta] = peso
+
+        for arista in datos["aristasP"]:
+            desde = arista["desde"]
+            hasta = arista["hasta"]
+            peso = arista["peso"]   
+            grafo[desde][hasta] = peso
+            grafo[hasta][desde] = peso
 
     return grafo, coords
 
 def calcular_heuristica(coords: dict, meta: str) -> dict:
     """Devuelve {nodo: segundos estimados hasta meta}."""
-    VELOCIDAD_MAX_KMH = 30 # velocidad maxima que hay en algun punto del metro
+    VELOCIDAD_MAX_M_KMH = 50
+    VELOCIDAD_MAX_B_KMH = 30 
+    VELOCIDAD_MAX_P_KMH = 2  # velocidad maxima que hay en algun punto del metro
     heuristica = {}
 
-    lat_m, lon_m = coords[meta]
-    for nombre, (lat, lon) in coords.items():
-        heuristica[nombre] = (3600 * haversine(lat,lon,lat_m,lon_m))/VELOCIDAD_MAX_KMH
+    tip,coord = coords[meta]
+    lat_m,lon_m = coord
+    for nombre, coor in coords.items():
+        tipo,a = coor
+        lat,lon = a
+        if(tipo == 0):
+            heuristica[nombre] = (3600 * haversine(lat,lon,lat_m,lon_m))/VELOCIDAD_MAX_M_KMH
+        elif(tipo == 1):
+            heuristica[nombre] = (3600 * haversine(lat,lon,lat_m,lon_m))/VELOCIDAD_MAX_B_KMH
+        elif(tipo == 2):
+            heuristica[nombre] = (3600 * haversine(lat,lon,lat_m,lon_m))/VELOCIDAD_MAX_P_KMH
     return heuristica
 
 
@@ -140,10 +178,10 @@ def calcular_ruta(grafo: dict, coords: dict, origen: str, destino: str) -> dict|
     return {"camino": camino, "coste": coste}
 
 if __name__ == "__main__":
-    grafo, coords = cargar_grafo()
+    grafo, coords = cargar_grafo(False)
     
     inicio = "Regina_P"
-    meta = "Mitras_P"
+    meta = "Alameda_P"
     optimo = calcular_ruta(grafo, coords, inicio, meta)
     if optimo is None:
         print("Ruta no encontrada o origen/destino inexistente")
