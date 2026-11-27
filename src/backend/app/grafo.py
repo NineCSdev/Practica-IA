@@ -178,10 +178,10 @@ def calcular_ruta(grafo: dict, coords: dict, origen: str, destino: str) -> dict|
     return {"camino": camino, "coste": coste}
 
 if __name__ == "__main__":
-    grafo, coords = cargar_grafo(False)
+    grafo, coords = cargar_grafo(True)
     
-    inicio = "Regina_P"
-    meta = "Alameda_P"
+    inicio = "Simón Bolívar_P"
+    meta = "Hospital_P"
     optimo = calcular_ruta(grafo, coords, inicio, meta)
     if optimo is None:
         print("Ruta no encontrada o origen/destino inexistente")

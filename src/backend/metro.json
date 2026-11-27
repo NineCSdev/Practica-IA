@@ -357,6 +357,12 @@
         {"desde": "Colonia Obrera_P","hasta": "Colonia Obrera_B","peso": 60,"accesible": true},
         {"desde": "Santa Lucía_P","hasta": "Santa Lucía","peso": 60,"accesible": true},
         {"desde": "Santa Lucía_P","hasta": "Santa Lucía_B","peso": 60,"accesible": true},
-        {"desde": "General I. Zaragoza_P","hasta": "General I. Zaragoza L3","peso": 60,"accesible": true}
+        {"desde": "General I. Zaragoza_P","hasta": "General I. Zaragoza L3","peso": 60,"accesible": true},
+
+        {"desde": "Mitras_P","hasta": "Simón Bolívar_P","peso": 840  ,"accesible": true},
+        {"desde": "Simón Bolívar_P","hasta": "Hospital_P","peso": 780  ,"accesible": true},
+        {"desde": "Hospital_P","hasta": "Edison_P","peso": 1260  ,"accesible": true}
+        
+
     ]
 }
