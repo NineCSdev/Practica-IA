@@ -11,7 +11,7 @@ app = FastAPI()
 
 FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
 
-grafo, coords = cargar_grafo()
+grafo, coords = cargar_grafo(dis=False)
 
 @app.get("/api/estaciones")
 def estaciones():
