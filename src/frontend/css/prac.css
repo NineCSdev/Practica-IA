@@ -99,13 +99,121 @@ body {
   height: 85%;
   border: 2px solid rgb(9, 114, 250,0.4);
   border-radius: 16px;
-  padding: 20px;
+  padding: 16px 20px; 
   color: rgb(245, 18, 18);
   font-size: 25px;
   font-family: 'BBH Bogle', sans-serif;
   box-sizing: border-box;
   backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
 }
+
+
+.mapa-cabecera{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+.leyenda-mapa{
+  display: flex;
+  gap: 14px;
+  font-family: 'Dosis', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: rgb(195, 217, 255);
+}
+.item-leyenda{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.muestra{
+  display: inline-block;
+  width: 16px;
+  height: 4px;
+  border-radius: 2px;
+}
+.muestra.l1{background-color: #facc15;}
+.muestra.l2{background-color: #22c55e;}
+.muestra.l3{background-color: #ef4444;}
+.muestra.bus{
+  background: transparent;
+  border-top: 3px dashed #38bdf8;
+  height: 0;
+}
+.mapa-contenedor{
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 1px solid rgba(9, 114, 250, 0.25);
+  border-radius: 12px;
+  background-color: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#mapa-metro{
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.tramo{
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tramo.l1{stroke: #facc15;}
+.tramo.l2{stroke: #22c55e;}
+.tramo.l3{stroke: #ef4444;}
+.tramo.bus{
+  stroke: #38bdf8;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  opacity: 0.7;
+}
+.tramo-ruta{
+  fill: none;
+  stroke: #f8fafc;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9));
+}
+.tramo-ruta.bus{
+  stroke-width: 5;
+  stroke-dasharray: 8 6;
+}
+.estacion{
+  fill: #0f172a;
+  stroke: #e2e8f0;
+  stroke-width: 2.5;
+  cursor: pointer;
+}
+.estacion:hover{r: 9;}
+.estacion.l1{stroke: #facc15;}
+.estacion.l2{stroke: #22c55e;}
+.estacion.l3{stroke: #ef4444;}
+.estacion.en-ruta{fill: #f8fafc;}
+.estacion.sel-origen{fill: #22c55e; stroke: #f8fafc; stroke-width: 3.5; r: 10;}
+.estacion.sel-destino{fill: #ef4444; stroke: #f8fafc; stroke-width: 3.5; r: 10;}
+.etiqueta{
+  fill: #e2e8f0;
+  font-family: 'Dosis', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #0f172a;
+  stroke-width: 3px;
+  pointer-events: none;
+}
+
+
 .botonsrut{
   display: flex;
   flex-direction: column;
@@ -143,4 +251,7 @@ body {
 }
 #resultado{
   margin-top: 20px;
+  font-family: 'Dosis', sans-serif;
+  font-size: 18px;
+  color: rgb(195, 217, 255);
 }

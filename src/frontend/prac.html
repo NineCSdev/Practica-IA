@@ -43,7 +43,27 @@
     </div>
     <div id="resultado"></div>
   </div>
-  <div class="recuadromap">MAPA</div>
+  <div class="recuadromap">
+    <div class="mapa-cabecera">
+      <span>MAPA</span>
+      <div class="leyenda-mapa">
+        <span class="item-leyenda"><i class="muestra l1"></i>L1</span>
+        <span class="item-leyenda"><i class="muestra l2"></i>L2</span>
+        <span class="item-leyenda"><i class="muestra l3"></i>L3</span>
+        <span class="item-leyenda"><i class="muestra bus"></i>Bus</span>
+      </div>
+    </div>
+    <div class="mapa-contenedor">
+      <svg id="mapa-metro" viewBox="0 0 700 700" preserveAspectRatio="xMidYMid meet">
+        <g id="capa-buses"></g>
+        <g id="capa-lineas"></g>
+        <g id="capa-ruta"></g>
+        <g id="capa-estaciones"></g>
+        <g id="capa-etiquetas"></g>
+      </svg>
+    </div>
+  </div>
+
 </body>
 </html>
 

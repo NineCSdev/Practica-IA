@@ -2,7 +2,7 @@ const origenes = document.getElementById("origen");
 const destinos = document.getElementById("destino");
 const botonBuscar = document.getElementById("buscar");
 const resultado = document.getElementById("resultado");
-const listaEstaciones = document.getElementById("estaciones");
+const listaEstaciones = document.getElementById("listaestaciones");
 async function cargarEstaciones() {
   const resp = await fetch("/api/estaciones")
   const estaciones = await resp.json();

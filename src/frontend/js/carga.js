@@ -18,4 +18,4 @@ const intervalo = setInterval(() => {
     clearInterval(intervalo);
     window.location.href = "prac.html"; /*redirige a la página principal*/
   }
-}, 60);
+}, 20);
