@@ -6,6 +6,7 @@
   <title>Fondo tamaño original</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/comun.css">
   <link rel="stylesheet" href="css/prac.css">
   <script src="js/prac.js" defer></script>
@@ -17,15 +18,24 @@
   <div class="lineah"></div>
   <div class="lineav1"></div>
   <div class="lineav2"></div>
-  <div class="recuadro1">AVISOS</div>
+  <div class="recuadro1">INFORMACION
+    <div class="info">
+      <p>Consigue tu tarjeta de transporte por tan solo $20.</p>
+      <div class="precio">
+        <p> Precio tarifas:</p>
+        <p>   15$ (Metro y Transmetro)</p>
+        <p>   9.90$ (Metro)</p>
+
+      </div>
+      <p>Se recomienda el uso del vagón preferenta a mujeres y niños menores de 12 años.</p>
+    </div>
+  </div>
   <div class="recuadro2">RUTAS
     <div class="botonsrut">  
-      <select id="origen" class="lista">
-        <option value=""disabled selected>Origen</option>
-      </select>
-      <select id="destino" class="lista">
-        <option value=""disabled selected>Destino</option>
-      </select>
+      <input id="origen" list="listaestaciones" class="lista" placeholder="Origen">
+      <input id="destino" list="listaestaciones" class="lista" placeholder="Destino">
+      <datalist id="listaestaciones">
+      </datalist>
       <label class="check-ascensor">
         <input id="ascensor" type="checkbox">Con ascensor
       </label>

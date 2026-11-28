@@ -65,6 +65,16 @@ body {
   box-sizing: border-box;
   backdrop-filter: blur(10px);
 }
+.info{
+  color: rgb(195, 217, 255);
+  font-size: 25px;
+  font-family: 'Dosis', sans-serif;
+}
+.precio{
+  color: rgb(17, 250, 9);
+  font-size: 20px;
+  font-family: 'Dosis', sans-serif;
+}
 .recuadro2{
   position: absolute;
   top: 90px;
@@ -111,6 +121,8 @@ body {
   font-size: 25px;
   font-family: 'BBH Bogle', sans-serif;
   cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
 }
 .boton{
   padding: 10px;

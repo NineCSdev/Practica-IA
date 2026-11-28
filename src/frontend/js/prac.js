@@ -2,16 +2,15 @@ const origenes = document.getElementById("origen");
 const destinos = document.getElementById("destino");
 const botonBuscar = document.getElementById("buscar");
 const resultado = document.getElementById("resultado");
-
+const listaEstaciones = document.getElementById("estaciones");
 async function cargarEstaciones() {
   const resp = await fetch("/api/estaciones")
   const estaciones = await resp.json();
 
   for(const nombre of estaciones){
-    const opcionOrig = new Option(nombre,nombre);
-    const opcionDest = new Option(nombre,nombre);
-    origenes.add(opcionOrig);
-    destinos.add(opcionDest);
+    const opcionest = new Option("",nombre);
+    opcionest.value = nombre;
+    listaEstaciones.appendChild(opcionest);
   }
 }
 
