@@ -135,15 +135,28 @@ function dibujarRuta(ruta){
 }
 
 function limpiarCamino(ruta){
-  // igual que el original de Miguel: "A -> B -> C (Bus) -> D (Bus)"
-  const pasos = [];
-  for(const tramo of ruta.tramos){
-    for(const nodo of [tramo.desde, tramo.hasta]){
-      const nombre = tramo.tipo === "bus" ? nodo + " (Bus)" : nodo;
-      if(pasos[pasos.length - 1] !== nombre) pasos.push(nombre);
+  const nombres = {bus:"Bus",pie:"Calle"};
+  const lineas = [];
+  let inicio;
+  let contadorParadas = 0;
+
+  for(let i = 0;i<ruta.tramos.length;i++){
+    const tramo = ruta.tramos[i];
+    const grupo = tramo.linea ?? tramo.tipo;
+
+    if(contadorParadas === 0) inicio = tramo.desde;
+    contadorParadas++;
+
+    const siguiente = ruta.tramos[i+1];
+    if(!siguiente || (siguiente.linea ?? siguiente.tipo) !== grupo){
+      const medio = nombres[grupo] ?? grupo;
+      const palabra = contadorParadas === 1 ? ``: `(${contadorParadas} paradas)`;
+      lineas.push(`${medio}: ${inicio} -> ${tramo.hasta} ${palabra}`);
+      if(siguiente) lineas.push(`Transbordo en ${tramo.hasta}`);
+      contadorParadas = 0;
     }
   }
-  return pasos.join(" -> ");
+  return lineas.join("\n");
 }
 
 botonBuscar.addEventListener("click", async () => {
@@ -180,8 +193,7 @@ botonBuscar.addEventListener("click", async () => {
 
   const datos = await resp.json();   // { camino: [nombres], tramos: [{desde, hasta, tipo, linea}], coste: segundos }
   dibujarRuta(datos);
-  resultado.textContent =
-    `${limpiarCamino(datos)} (${Math.round(datos.coste/60)} min)`;
+  resultado.textContent =`${limpiarCamino(datos)}\nTotal: ${Math.round(datos.coste/60)} min`;
 });
 
 origenes.addEventListener("input", marcar);
