@@ -59,7 +59,7 @@ def haversine(lat1,lon1,lat2,lon2):
 
     return R * c
 
-def cargar_grafo(dis) -> tuple[dict,dict]:
+def cargar_grafo(accesibilidad) -> tuple[dict,dict]:
     """
     Lee metro.json. Devuelve (grafo, coords).
     grafo: {nodo: {vecino: peso_seg}}
@@ -106,7 +106,7 @@ def cargar_grafo(dis) -> tuple[dict,dict]:
 
         grafo[desde][hasta] = peso
 
-    if(dis):
+    if(accesibilidad):
         for arista in datos["aristasC"]:
             if(arista["accesible"]):
                 

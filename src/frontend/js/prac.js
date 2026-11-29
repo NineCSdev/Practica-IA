@@ -8,6 +8,8 @@ const capaLineas = document.getElementById("capa-lineas");
 const capaRuta = document.getElementById("capa-ruta");
 const capaEstaciones = document.getElementById("capa-estaciones");
 const capaEtiquetas = document.getElementById("capa-etiquetas");
+const check_accesibilidad = document.getElementById("accesible")
+
 const nombres = [];
 const posiciones = {};
 const circulos = {};
@@ -152,6 +154,7 @@ botonBuscar.addEventListener("click", async () => {
 
   const origen = buscarNombre(origenes.value);
   const destino = buscarNombre(destinos.value);
+  const accesibilidad = check_accesibilidad.checked;
 
   if (!origen || !destino) {
     resultado.textContent = "Estación no encontrada, elígela de la lista";
@@ -166,7 +169,7 @@ botonBuscar.addEventListener("click", async () => {
   destinos.value = destino;
   marcar();
 
-  const params = new URLSearchParams({ origen, destino });
+  const params = new URLSearchParams({ origen, destino, accesibilidad });
   const resp = await fetch(`/api/ruta?${params}`);
 
   if (!resp.ok) {
