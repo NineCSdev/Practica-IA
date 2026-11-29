@@ -149,7 +149,7 @@ def calcular_heuristica(coords: dict, meta: str) -> dict:
     VELOCIDAD_MAX_P_KMH = 2  # velocidad maxima que hay en algun punto del metro
     heuristica = {}
 
-    tip,coord = coords[meta]
+    tipo,coord = coords[meta]
     lat_m,lon_m = coord
     for nombre, coor in coords.items():
         tipo,a = coor
@@ -162,9 +162,90 @@ def calcular_heuristica(coords: dict, meta: str) -> dict:
             heuristica[nombre] = (3600 * haversine(lat,lon,lat_m,lon_m))/VELOCIDAD_MAX_P_KMH
     return heuristica
 
+def nombre_limpio(nodo: str) -> str:
+    """Quita los sufijos internos del grafo: Cuauhtémoc L1/Central_B/Central_P -> nombre real."""
+    if nodo.endswith("_P") or nodo.endswith("_B"):
+        nodo = nodo[:-2]
+    if len(nodo) > 3 and nodo[-3:-1] == " L" and nodo[-1].isdigit():
+        nodo = nodo[:-3]
+    return nodo
 
-def calcular_ruta(grafo: dict, coords: dict, origen: str, destino: str) -> dict|None:
-    """Devuelve {"camino": [...], "coste": ...} o None si no hay camino."""
+def cargar_mapa() -> dict:
+    """
+    Devuelve los datos para dibujar el mapa del frontend, ya con nombres limpios:
+    {
+      "estaciones": [{"nombre", "lat", "lon", "lineas": ["L1", ...]}],  (lineas vacio = solo bus)
+      "lineas": {"L1": [nombre, nombre, ...]},                          paradas en orden
+      "buses": [[nombre, nombre], ...]                                  tramos de bus sin repetir
+    }
+    """
+    with open(Path(__file__).resolve().parent.parent / "metro.json", "r", encoding="utf-8") as archivo:
+        datos = json.load(archivo)
+
+    lineas = {}
+    lineas_estacion = {}
+    for id_linea, linea in datos["lineas"].items():
+        lineas[id_linea] = [nombre_limpio(p) for p in linea["paradas"]]
+        for parada in lineas[id_linea]:
+            lineas_estacion.setdefault(parada, []).append(id_linea)
+
+    # cada estacion real tiene un nodo _P en el mismo punto que su metro y su bus
+    estaciones = []
+    for punto in datos["intermedios"]:
+        nombre = nombre_limpio(punto["nombre"])
+        estaciones.append({"nombre": nombre, "lat": punto["lat"], "lon": punto["lon"],"lineas": lineas_estacion.get(nombre, [])})
+
+    buses = []
+    vistos = set()
+    for arista in datos["aristasB"]:
+        tramo = tuple(sorted((nombre_limpio(arista["desde"]), nombre_limpio(arista["hasta"]))))
+        if tramo not in vistos:
+            vistos.add(tramo)
+            buses.append(list(tramo))
+
+    return {"estaciones": estaciones, "lineas": lineas, "buses": buses}
+
+
+def simplificar_camino(camino: list, lineas: dict) -> tuple[list, list]:
+    """
+    Pasa el camino del grafo (con _P, _B, L1...) a nombres reales.
+    lineas: {"L1": [nombres limpios en orden]} (lo que devuelve cargar_mapa)
+    Devuelve (paradas, tramos) con
+    tramos = [{"desde", "hasta", "tipo": metro|bus|pie, "linea": "L1" | None}].
+    Los transbordos dentro de una misma estacion no cuentan como tramo.
+    """
+    # cada par de estaciones seguidas pertenece a una sola linea
+    linea_de = {}
+    for id_linea, paradas_linea in lineas.items():
+        for x, y in zip(paradas_linea, paradas_linea[1:]):
+            linea_de[frozenset((x, y))] = id_linea
+
+    paradas = [nombre_limpio(camino[0])]
+    tramos = []
+    for a, b in zip(camino, camino[1:]):
+        desde, hasta = nombre_limpio(a), nombre_limpio(b)
+        if desde == hasta:
+            continue
+        linea = None
+        if a.endswith("_B") and b.endswith("_B"):
+            tipo = "bus"
+        elif a.endswith("_P") and b.endswith("_P"):
+            tipo = "pie"
+        else:
+            tipo = "metro"
+            linea = linea_de.get(frozenset((desde, hasta)))
+        tramos.append({"desde": desde, "hasta": hasta, "tipo": tipo, "linea": linea})
+        paradas.append(hasta)
+    return paradas, tramos
+
+
+def calcular_ruta(grafo: dict, coords: dict, lineas: dict, origen: str, destino: str) -> dict|None:
+    """
+    lineas: {"L1": [nombres limpios en orden]} (lo que devuelve cargar_mapa)
+    origen/destino: nombres reales de estacion (sin _P).
+    Devuelve {"camino": [...], "tramos": [...], "coste": segundos} o None si no hay camino.
+    """
+    origen, destino = origen + "_P", destino + "_P"
     if origen not in coords or destino not in coords:
         return None
 
@@ -175,14 +256,16 @@ def calcular_ruta(grafo: dict, coords: dict, origen: str, destino: str) -> dict|
     if camino is None:
         return None
 
-    return {"camino": camino, "coste": coste}
+    paradas, tramos = simplificar_camino(camino, lineas)
+    return {"camino": paradas, "tramos": tramos, "coste": coste}
 
 if __name__ == "__main__":
     grafo, coords = cargar_grafo(True)
-    
-    inicio = "Simón Bolívar_P"
-    meta = "Hospital_P"
-    optimo = calcular_ruta(grafo, coords, inicio, meta)
+    lineas = cargar_mapa()["lineas"]
+
+    inicio = "Hospital Metropolitano"
+    meta = "Universidad"
+    optimo = calcular_ruta(grafo, coords, lineas, inicio, meta)
     if optimo is None:
         print("Ruta no encontrada o origen/destino inexistente")
     else:

@@ -89,7 +89,6 @@ body {
   font-family: 'BBH Bogle', sans-serif;
   box-sizing: border-box;
   backdrop-filter: blur(10px);
-  padding-top: -50px;
 }
 .recuadromap{
   position: absolute;
@@ -245,7 +244,7 @@ body {
 .boton:hover{
   background-color: rgba(255, 255, 255, 0.2);
 }
-.check-ascensor{
+.check-accesible{
   font-size: 15px;
   color: crimson;
 }

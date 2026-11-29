@@ -17,12 +17,8 @@ async function cargarEstaciones() {
   const estaciones = await resp.json();
 
   for(const nombre of estaciones){
-    if(!nombre.endsWith("_P")) continue;
-    const limpio = nombre.slice(0,-2);
-    nombres.push(limpio);
-    const opcionest = new Option("",limpio);
-    opcionest.value = limpio;
-    listaEstaciones.appendChild(opcionest);
+    nombres.push(nombre);
+    listaEstaciones.appendChild(new Option(nombre));
   }
 }
 
@@ -36,9 +32,9 @@ function crear(tipo, atributos){
 
 async function cargarMapa() {
   const resp = await fetch("/api/mapa");
-  const datos = await resp.json();
+  const datos = await resp.json(); // { estaciones: [{nombre, lat, lon, lineas}], lineas: {L1: [nombres]}, buses: [[a, b]] }
 
-  const nodos = datos.estaciones.concat(datos.buses, datos.intermedios);
+  const nodos = datos.estaciones;
   const lats = nodos.map(n => n.lat);
   const lons = nodos.map(n => n.lon);
   const latMin = Math.min(...lats);
@@ -56,31 +52,21 @@ async function cargarMapa() {
     };
   }
 
-  const dibujadas = new Set();
-  for(const a of datos.aristasB){
-    const clave = [a.desde, a.hasta].sort().join("|");
-    if(dibujadas.has(clave)) continue;
-    dibujadas.add(clave);
-    const p1 = posiciones[a.desde];
-    const p2 = posiciones[a.hasta];
+  for(const [desde, hasta] of datos.buses){
+    const p1 = posiciones[desde];
+    const p2 = posiciones[hasta];
     capaBuses.appendChild(crear("line", { class: "tramo bus", x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y }));
   }
 
-  const lineasEstacion = {};
   for(const id in datos.lineas){
-    const puntos = datos.lineas[id].paradas.map(p => posiciones[p].x + "," + posiciones[p].y).join(" ");
+    const puntos = datos.lineas[id].map(p => posiciones[p].x + "," + posiciones[p].y).join(" ");
     capaLineas.appendChild(crear("polyline", { class: "tramo " + id.toLowerCase(), points: puntos }));
-    for(const parada of datos.lineas[id].paradas){
-      const base = parada.replace(/ L\d$/, "");
-      if(!lineasEstacion[base]) lineasEstacion[base] = [];
-      lineasEstacion[base].push(id.toLowerCase());
-    }
   }
 
-  for(const p of datos.intermedios){
-    const nombre = p.nombre.slice(0,-2);
-    const lineas = lineasEstacion[nombre] || [];
-    const circulo = crear("circle", { class: lineas.length === 1 ? "estacion " + lineas[0] : "estacion", cx: posiciones[p.nombre].x, cy: posiciones[p.nombre].y, r: 7 });
+  for(const estacion of datos.estaciones){
+    const nombre = estacion.nombre;
+    const clase = estacion.lineas.length === 1 ? "estacion " + estacion.lineas[0].toLowerCase() : "estacion";
+    const circulo = crear("circle", { class: clase, cx: posiciones[nombre].x, cy: posiciones[nombre].y, r: 7 });
     const titulo = crear("title", {});
     titulo.textContent = nombre;
     circulo.appendChild(titulo);
@@ -131,31 +117,29 @@ function limpiarRuta(){
   marcar();
 }
 
-function dibujarRuta(camino){
+function dibujarRuta(ruta){
   limpiarRuta();
 
-  for(let i = 0; i < camino.length - 1; i++){
-    const a = posiciones[camino[i]];
-    const b = posiciones[camino[i + 1]];
-    if(a.x === b.x && a.y === b.y) continue;
-    const bus = camino[i].endsWith("_B") && camino[i + 1].endsWith("_B");
-    capaRuta.appendChild(crear("line", { class: bus ? "tramo-ruta bus" : "tramo-ruta", x1: a.x, y1: a.y, x2: b.x, y2: b.y }));
+  for(const t of ruta.tramos){
+    const a = posiciones[t.desde];
+    const b = posiciones[t.hasta];
+    capaRuta.appendChild(crear("line", { class: t.tipo === "bus" ? "tramo-ruta bus" : "tramo-ruta", x1: a.x, y1: a.y, x2: b.x, y2: b.y }));
   }
 
-  for(const nodo of camino){
-    const circulo = circulos[nodo.replace(/_[BP]$/, "").replace(/ L\d$/, "")];
-    if(circulo) circulo.classList.add("en-ruta");
+  for(const nombre of ruta.camino){
+    if(circulos[nombre]) circulos[nombre].classList.add("en-ruta");
   }
   marcar();
 }
 
-function limpiarCamino(camino){
+function limpiarCamino(ruta){
+  // igual que el original de Miguel: "A -> B -> C (Bus) -> D (Bus)"
   const pasos = [];
-  for(const nodo of camino){
-    if(nodo.endsWith("_P")) continue;
-    let nombre = nodo.replace(/ L\d$/, "");
-    if(nodo.endsWith("_B")) nombre = nombre.slice(0,-2) + " (Bus)";
-    if(pasos[pasos.length - 1] !== nombre) pasos.push(nombre);
+  for(const tramo of ruta.tramos){
+    for(const nodo of [tramo.desde, tramo.hasta]){
+      const nombre = tramo.tipo === "bus" ? nodo + " (Bus)" : nodo;
+      if(pasos[pasos.length - 1] !== nombre) pasos.push(nombre);
+    }
   }
   return pasos.join(" -> ");
 }
@@ -182,7 +166,7 @@ botonBuscar.addEventListener("click", async () => {
   destinos.value = destino;
   marcar();
 
-  const params = new URLSearchParams({ origen: origen + "_P", destino: destino + "_P" });
+  const params = new URLSearchParams({ origen, destino });
   const resp = await fetch(`/api/ruta?${params}`);
 
   if (!resp.ok) {
@@ -191,10 +175,10 @@ botonBuscar.addEventListener("click", async () => {
     return;
   }
 
-  const datos = await resp.json();   // { camino: [...], coste: segundos }
-  dibujarRuta(datos.camino);
+  const datos = await resp.json();   // { camino: [nombres], tramos: [{desde, hasta, tipo, linea}], coste: segundos }
+  dibujarRuta(datos);
   resultado.textContent =
-    `${limpiarCamino(datos.camino)} (${Math.round(datos.coste/60)} min)`;
+    `${limpiarCamino(datos)} (${Math.round(datos.coste/60)} min)`;
 });
 
 origenes.addEventListener("input", marcar);

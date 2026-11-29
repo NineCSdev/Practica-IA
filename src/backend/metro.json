@@ -131,14 +131,15 @@
         {"desde": "Regina_B", "hasta": "Mitras_B", "peso": 1080},
         {"desde": "Regina_B", "hasta": "Ruiz Cortines_B", "peso": 1140},
         {"desde": "Ruiz Cortines_B", "hasta": "Regina_B", "peso": 1560},
+
         {"desde": "Félix U. Gómez_B", "hasta": "Colonia Obrera_B", "peso": 300},
         {"desde": "Colonia Obrera_B", "hasta": "Félix U. Gómez_B", "peso": 180},
         {"desde": "Colonia Obrera_B", "hasta": "Santa Lucía_B", "peso": 180},
         {"desde": "Santa Lucía_B", "hasta": "Colonia Obrera_B", "peso": 300},
+
         {"desde": "Cuauhtémoc_B", "hasta": "Central_B", "peso": 120},
         {"desde": "Central_B", "hasta": "Cuauhtémoc_B", "peso": 660},
         {"desde": "Central_B", "hasta": "Edison_B", "peso": 180},
-        {"desde": "Ruiz Cortines_B", "hasta": "Central_B", "peso": 780},
         {"desde": "Fundadores_B", "hasta": "Alameda_B", "peso": 180},
         {"desde": "Alameda_B", "hasta": "Fundadores_B", "peso": 360},
         {"desde": "Alameda_B", "hasta": "Cuauhtémoc_B", "peso": 420},
@@ -206,7 +207,7 @@
         {"desde": "Central_B", "hasta": "Central", "peso": 360,"accesible": false},
         {"desde": "Central", "hasta": "Central_B", "peso": 480,"accesible": false},
         {"desde": "Del Golfo_B", "hasta": "Del Golfo", "peso": 360,"accesible": false},
-        {"desde": "Del Golfo", "hasta": "Del Golfo", "peso": 480,"accesible": false},
+        {"desde": "Del Golfo", "hasta": "Del Golfo_B", "peso": 480,"accesible": false},
         {"desde": "Parque Fundidora_B", "hasta": "Parque Fundidora", "peso": 360,"accesible": false},
         {"desde": "Parque Fundidora", "hasta": "Parque Fundidora_B", "peso": 480,"accesible": false},
         {"desde": "Y Griega_B", "hasta": "Y Griega", "peso": 360,"accesible": false},
@@ -362,7 +363,5 @@
         {"desde": "Mitras_P","hasta": "Simón Bolívar_P","peso": 840  ,"accesible": true},
         {"desde": "Simón Bolívar_P","hasta": "Hospital_P","peso": 780  ,"accesible": true},
         {"desde": "Hospital_P","hasta": "Edison_P","peso": 1260  ,"accesible": true}
-        
-
     ]
 }
