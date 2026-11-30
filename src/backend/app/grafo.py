@@ -126,15 +126,17 @@ def cargar_grafo(accesibilidad) -> tuple[dict,dict]:
         anden_bloqueado = accesibilidad and not info["accesible"]
 
         if lugar in con_bus:
-            añadir_arista(calle, bus, conexiones["calle_bus"], t_simetrico=True)
+            añadir_arista(calle, bus, conexiones["calle_bus"])
+            añadir_arista(bus, calle, conexiones["calle"])
 
         # conectar los transbordos, salida a calle y a bus
         for anden in andenes[lugar]:
             for otro in andenes[lugar]:
                 if otro != anden:
-                    añadir_arista(anden, otro, conexiones["transbordo_metro"])
+                    añadir_arista(anden, otro, conexiones["transbordo_metro"], t_simetrico=True)
             if not anden_bloqueado:
-                añadir_arista(calle, anden, conexiones["calle_anden"], t_simetrico=True)
+                añadir_arista(calle, anden, conexiones["calle_anden"])
+                añadir_arista(anden, calle, conexiones["calle"])
                 if lugar in con_bus:
                     añadir_arista(bus, anden, conexiones["bus_a_metro"])
                     añadir_arista(anden, bus, conexiones["metro_a_bus"])
@@ -266,8 +268,8 @@ if __name__ == "__main__":
     grafo, coords = cargar_grafo(False)
     nombres = cargar_nombres()
 
-    inicio = "Central"
-    meta = "Alameda"
+    inicio = "Mitras"
+    meta = "Ruiz Cortines"
     optimo = calcular_ruta(grafo, coords, nombres, inicio, meta)
     if optimo is None:
         print("Ruta no encontrada o origen/destino inexistente")

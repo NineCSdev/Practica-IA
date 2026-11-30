@@ -72,8 +72,8 @@
       "modo": "bus",
       "nombre": "García - Monterrey - Guadalupe",
       "paradas": ["mitras", "regina", "ruiz-cortines"],
-      "ida": [1440, 1140],
-      "vuelta": [1080, 1560]
+      "ida": [600, 300],
+      "vuelta": [420, 480]
     },
     "UAH": {
       "modo": "bus",
@@ -119,7 +119,7 @@
     }
   },
 
-  "conexiones": {"calle_anden": 60, "calle_bus": 60, "transbordo_metro": 300, "bus_a_metro": 360, "metro_a_bus": 480},
+  "conexiones": {"calle_anden": 180, "calle": 60, "calle_bus": 420, "transbordo_metro": 180, "bus_a_metro": 240, "metro_a_bus": 480},
 
   "caminos": [
     ["mitras", "simon-bolivar", 840],
