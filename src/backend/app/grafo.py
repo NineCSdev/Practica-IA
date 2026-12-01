@@ -149,9 +149,7 @@ def cargar_grafo(accesibilidad) -> tuple[dict,dict]:
 
 def calcular_heuristica(coords: dict, meta: str) -> dict:
     """Devuelve {nodo: segundos estimados hasta meta}."""
-    VELOCIDAD_MAX_M_KMH = 50
-    VELOCIDAD_MAX_B_KMH = 30 
-    VELOCIDAD_MAX_P_KMH = 2  # velocidad maxima que hay en algun punto del metro
+    VELOCIDAD_MAX_M_KMH = 50  # velocidad maxima que hay en algun punto del metro
     heuristica = {}
 
     tipo,coord = coords[meta]
@@ -159,12 +157,7 @@ def calcular_heuristica(coords: dict, meta: str) -> dict:
     for nombre, coor in coords.items():
         tipo,a = coor
         lat,lon = a
-        if(tipo == METRO):
-            heuristica[nombre] = (3600 * haversine(lat,lon,lat_m,lon_m))/VELOCIDAD_MAX_M_KMH
-        elif(tipo == BUS):
-            heuristica[nombre] = (3600 * haversine(lat,lon,lat_m,lon_m))/VELOCIDAD_MAX_B_KMH
-        elif(tipo == CALLE):
-            heuristica[nombre] = (3600 * haversine(lat,lon,lat_m,lon_m))/VELOCIDAD_MAX_P_KMH
+        heuristica[nombre] = (3600 * haversine(lat,lon,lat_m,lon_m))/VELOCIDAD_MAX_M_KMH
     return heuristica
 
 
