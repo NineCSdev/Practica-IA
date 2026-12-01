@@ -169,11 +169,18 @@ body {
 .tramo.l1{stroke: #facc15;}
 .tramo.l2{stroke: #22c55e;}
 .tramo.l3{stroke: #ef4444;}
+.borde.bus{
+  stroke: #000000;
+  stroke-width: 4;
+  stroke-dasharray: 6 5;
+  stroke-linecap: round;
+  opacity: 1;
+}
 .tramo.bus{
   stroke: #38bdf8;
   stroke-width: 2;
   stroke-dasharray: 6 5;
-  opacity: 0.7;
+  opacity: 1;
 }
 .tramo-ruta{
   fill: none;
@@ -181,7 +188,7 @@ body {
   stroke-width: 9;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.9;
+  opacity: 1;
   filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9));
 }
 .tramo-ruta.bus{

@@ -4,6 +4,7 @@ const botonBuscar = document.getElementById("buscar");
 const resultado = document.getElementById("resultado");
 const listaEstaciones = document.getElementById("listaestaciones");/* cambiado 'estaciones' a 'listaestaciones' para el desplegable*/
 const capaBuses = document.getElementById("capa-buses");
+const capaBordeBuses = document.getElementById("capa-buses");
 const capaLineas = document.getElementById("capa-lineas");
 const capaRuta = document.getElementById("capa-ruta");
 const capaEstaciones = document.getElementById("capa-estaciones");
@@ -57,6 +58,7 @@ async function cargarMapa() {
   for(const [desde, hasta] of datos.buses){
     const p1 = posiciones[desde];
     const p2 = posiciones[hasta];
+    capaBordeBuses.appendChild(crear("line", { class: "borde bus", x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y }))
     capaBuses.appendChild(crear("line", { class: "tramo bus", x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y }));
   }
 
