@@ -14,6 +14,8 @@ const check_accesibilidad = document.getElementById("accesible")
 const nombres = [];
 const posiciones = {};
 const circulos = {};
+const etiquetas = {};/*los nombres visibles */
+const botonLimpiar = document.getElementById("limpiar");
 
 async function cargarEstaciones() {
   const resp = await fetch("/api/estaciones")
@@ -77,6 +79,17 @@ async function cargarMapa() {
     circulo.addEventListener("click", () => elegirEstacion(nombre));
     capaEstaciones.appendChild(circulo);
     circulos[nombre] = circulo;
+
+    const texto = crear("text", { class: "etiqueta", x: posiciones[nombre].x + 12, y: posiciones[nombre].y - 12});
+    texto.textContent = nombre;
+    /*texto.addEventListener("click", () => elegirEstacion(nombre));/*Para que se pueda clickar el nombre también*/
+    for(const elemento of [circulo, texto]){
+      elemento.addEventListener("mouseenter", () => { circulo.classList.add("hover"); texto.classList.add("hover"); });
+      elemento.addEventListener("mouseleave", () => { circulo.classList.remove("hover"); texto.classList.remove("hover"); });
+    }
+    capaEtiquetas.appendChild(texto);
+    etiquetas[nombre] = texto;
+    
   }
 }
 
@@ -94,16 +107,16 @@ function elegirEstacion(nombre){
   marcar();
 }
 
-function marcar(){
-  capaEtiquetas.replaceChildren();
+function marcar(){/*Ya no los escribe si se seleccionan, ahora los resalta, porque ya estaban escritos*/
   for(const nombre in circulos){
     const circulo = circulos[nombre];
     circulo.classList.toggle("sel-origen", nombre === origenes.value);
     circulo.classList.toggle("sel-destino", nombre === destinos.value);
-    if(circulo.classList.contains("sel-origen") || circulo.classList.contains("sel-destino") || circulo.classList.contains("en-ruta")){
-      const texto = crear("text", { class: "etiqueta", x: Number(circulo.getAttribute("cx")) + 12, y: Number(circulo.getAttribute("cy")) - 10 });
-      texto.textContent = nombre;
-      capaEtiquetas.appendChild(texto);
+    for(const clase of ["sel-origen", "sel-destino", "en-ruta"]){
+      etiquetas[nombre].classList.toggle(clase, circulo.classList.contains(clase));
+    }
+    if(circulo.classList.contains("sel-destino") || circulo.classList.contains("sel-origen") ){//para que no se superpongan las no seleccionadas
+      capaEtiquetas.appendChild(etiquetas[nombre]);
     }
   }
 }
@@ -196,6 +209,14 @@ botonBuscar.addEventListener("click", async () => {
   const datos = await resp.json();   // { camino: [nombres], tramos: [{desde, hasta, tipo, linea}], coste: segundos }
   dibujarRuta(datos);
   resultado.textContent =`${limpiarCamino(datos)}\nTotal: ${Math.round(datos.coste/60)} min`;
+});
+
+botonLimpiar.addEventListener("click", () => {/*Para limpiar, que me pone nervioso probar sin limpiarlo rápido */
+  origenes.value = "";
+  destinos.value = "";
+  check_accesibilidad.checked = false;
+  resultado.textContent = "";
+  limpiarRuta();
 });
 
 origenes.addEventListener("input", marcar);

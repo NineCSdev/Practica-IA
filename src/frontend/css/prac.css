@@ -201,7 +201,7 @@ body {
   stroke-width: 2.5;
   cursor: pointer;
 }
-.estacion:hover{r: 9;}
+.estacion:hover, .estacion.hover{r: 9;}/*El segundo es para que se resalte también con el nombre*/
 .estacion.l1{stroke: #facc15;}
 .estacion.l2{stroke: #22c55e;}
 .estacion.l3{stroke: #ef4444;}
@@ -216,8 +216,14 @@ body {
   paint-order: stroke;
   stroke: #0f172a;
   stroke-width: 3px;
-  pointer-events: none;
+  /*text-anchor: end;/*Para que se ponga en el borde de donde se dibuja, poner con - en .js*/
+  pointer-events: none;/*cursor: pointer;*//*Para clickar o no el nombre*/
 }
+/*Mirar si quitar estos colores, no me convencen mucho, aunque el font-size si que habría que dejarlo porque es lo que hace el efecto de 'resalto'*/
+.etiqueta:hover, .estacion.hover{fill: #f8fafc; font-size: 13px;}
+.etiqueta.en-ruta{fill: #f8fafc;}
+.etiqueta.sel-origen{fill: #22c55e; font-size: 14px;}
+.etiqueta.sel-destino{fill: #ef4444; font-size: 14px;}
 
 
 .botonsrut{
