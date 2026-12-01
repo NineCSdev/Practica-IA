@@ -4,7 +4,7 @@ const botonBuscar = document.getElementById("buscar");
 const resultado = document.getElementById("resultado");
 const listaEstaciones = document.getElementById("listaestaciones");/* cambiado 'estaciones' a 'listaestaciones' para el desplegable*/
 const capaBuses = document.getElementById("capa-buses");
-const capaBordeBuses = document.getElementById("capa-buses");
+const capaBordeBuses = document.getElementById("capa-borde-buses");
 const capaLineas = document.getElementById("capa-lineas");
 const capaRuta = document.getElementById("capa-ruta");
 const capaEstaciones = document.getElementById("capa-estaciones");
@@ -15,6 +15,25 @@ const nombres = [];
 const posiciones = {};
 const circulos = {};
 const etiquetas = {};/*los nombres visibles */
+const ajustes = {
+  "Edison": { dx: 6, dy: -10, giro: 40 },
+  "Central": { dx: 6, dy: -10, giro: 40 },
+  "Cuauhtémoc": { dx: 6, dy: -10, giro: 40 },
+  "Del Golfo": { dx: 6, dy: -10, giro: 40 },
+  "Félix U. Gómez": { dx: 2, dy: 18, giro: -40 },
+  "Parque Fundidora": { dx: 2, dy: 18, giro: -40 },
+  "Y Griega": { dx: 2, dy: 18, giro: -40 },
+  "Eloy Cavazos": { dx: 2, dy: 18, giro: -40 },
+  "Lerdo de Tejeda": { dx: 2, dy: 18, giro: -40 },
+  "Exposición": { dx: 2, dy: 18, giro: -40 },
+  "Alameda": { dx: -12, dy: 4, anchor: "end" },
+  "Fundadores": { dx: -12, dy: 4, anchor: "end" },
+  "Colonia Obrera": { dx: -12, dy: 4, anchor: "end" },
+  "Santa Lucía": { dx: 12, dy: 16 },
+  "Colonia Moderna": { dx: 12, dy: 18 },
+  "Padre Mier": { dx: -12, dy: 18, anchor: "end" },
+  "General I. Zaragoza": { dx: -6, dy: 26, anchor: "start" }
+};
 const botonLimpiar = document.getElementById("limpiar");
 
 async function cargarEstaciones() {
@@ -80,7 +99,12 @@ async function cargarMapa() {
     capaEstaciones.appendChild(circulo);
     circulos[nombre] = circulo;
 
-    const texto = crear("text", { class: "etiqueta", x: posiciones[nombre].x + 12, y: posiciones[nombre].y - 12});
+    const a = { dx: 12, dy: -12, anchor: "start", ...ajustes[nombre] };
+    const x = posiciones[nombre].x + a.dx;
+    const y = posiciones[nombre].y + a.dy;
+    const atributosTexto = { class: "etiqueta", x: x, y: y, "text-anchor": a.anchor };
+    if(a.giro) atributosTexto.transform = `rotate(${-a.giro} ${x} ${y})`;
+    const texto = crear("text", atributosTexto);
     texto.textContent = nombre;
     /*texto.addEventListener("click", () => elegirEstacion(nombre));/*Para que se pueda clickar el nombre también*/
     for(const elemento of [circulo, texto]){
