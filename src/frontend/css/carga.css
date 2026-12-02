@@ -66,7 +66,7 @@ body {
   height: 26px;
   background: linear-gradient(#ffffff, #cbd5e1); /* blanco arriba y gris abajo, da efecto de volumen */
   border-radius: 6px 6px 3px 3px;
-  border-bottom: 6px solid #f97316; /* la parte naranja del vagón */
+  border-bottom: 6px solid #f80606; /* la parte naranja del vagón */
 }
 
 .vagon::before { /* las ventanas, para no poner tanto <div> */
@@ -120,6 +120,6 @@ body {
   font-size: 1.4rem; /* tamaño fijo */
   font-weight: 700;
   font-variant-numeric: tabular-nums; /* para que no se mueva el porcentaje */
-  color: #fb923c; /* naranja un poco más claro, se lee mejor sobre la foto */
+  color: #0956fc; /* naranja un poco más claro, se lee mejor sobre la foto #fb923c*/
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); /* sombra para que no se pierda con el fondo */
 }
