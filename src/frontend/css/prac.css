@@ -1,8 +1,8 @@
 body {
   background:
-    linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.85)), /* degradado del fondo, se puede quitar sino, hay que verlo terminado*/
+    linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.85)), /* degradado del fondo*/
     url("https://cdn.pixabay.com/photo/2014/09/23/22/18/monterrey-458224_1280.jpg") center / cover no-repeat;
-}
+}/*fondo que es la imagen de monterrey de noche difuminada*/
 .logo{
   width: 50px;
 }
@@ -15,7 +15,7 @@ body {
   font-family: 'Orbitron', monospace; 
   width: 100px;
   text-align: right;
-}
+}/*el texto del reloj arriba a la derecha*/
 .titulo{
   position: absolute;
   top: 35px;
@@ -24,7 +24,7 @@ body {
   font-size: 35px;
   color: rgb(9, 114, 250);
   font-family: 'BBH Bogle', sans-serif;
-}
+}/*el texto de bienvenida*/
 .lineah{
   position: absolute;
   top: 70px;
@@ -33,7 +33,7 @@ body {
   height: 2px;
   background-color: rgb(9, 114, 250);
   margin: 0;
-}
+}/*las líneas horizontales y verticales que dividen la pantalla*/
 .lineav1{
   position: absolute;
   top: 70px;
@@ -64,7 +64,7 @@ body {
   font-family: 'BBH Bogle', sans-serif;
   box-sizing: border-box;
   backdrop-filter: blur(10px);
-}
+}/*recuadro para la info(el de la izquierda), abajo es el estilo del texto de la info*/
 .info{
   color: rgb(195, 217, 255);
   font-size: 25px;
@@ -89,7 +89,7 @@ body {
   font-family: 'BBH Bogle', sans-serif;
   box-sizing: border-box;
   backdrop-filter: blur(10px);
-}
+}/*recuadro de la derecha*/
 .recuadromap{
   position: absolute;
   top: 90px;
@@ -108,9 +108,9 @@ body {
   flex-direction: column;
   gap: 10px;
   overflow: hidden;
-}
+}/*recuadro del mapa*/
 
-
+/*estilo para las partes del mapa como líneas, la leyenda, los tramos...*/
 .mapa-cabecera{
   display: flex;
   justify-content: space-between;
@@ -225,7 +225,7 @@ body {
 .etiqueta.sel-origen{fill: #22c55e; font-size: 14px;}
 .etiqueta.sel-destino{fill: #ef4444; font-size: 14px;}
 
-
+/*estilo para los botones de la ruta*/
 .botonsrut{
   display: flex;
   flex-direction: column;
@@ -233,6 +233,7 @@ body {
   width: 100%;
   margin-top: 30px;
 }
+/*estilo para la lista de estaciones*/
 .lista{
   padding: 10px;
   border: 1px solid rgb(9, 114, 250,0.4);
@@ -245,6 +246,7 @@ body {
   width: 100%;
   box-sizing: border-box;
 }
+/*estilo para los botones y el sombreado para cuando pasas el raton */
 .boton{
   padding: 10px;
   border: 1px solid rgb(9, 114, 250,0.4);

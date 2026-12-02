@@ -10,7 +10,7 @@ const capaRuta = document.getElementById("capa-ruta");
 const capaEstaciones = document.getElementById("capa-estaciones");
 const capaEtiquetas = document.getElementById("capa-etiquetas");
 const check_accesibilidad = document.getElementById("accesible")
-
+//todo esto es para hacer referencias
 const nombres = [];
 const posiciones = {};
 const circulos = {};
@@ -33,7 +33,7 @@ const ajustes = {
   "Colonia Moderna": { dx: 12, dy: 18 },
   "Padre Mier": { dx: -12, dy: 18, anchor: "end" },
   "General I. Zaragoza": { dx: -6, dy: 26, anchor: "start" }
-};
+};//esto son giros para q los nombres de las estaciones se vean bien
 const botonLimpiar = document.getElementById("limpiar");
 
 async function cargarEstaciones() {
@@ -44,7 +44,7 @@ async function cargarEstaciones() {
     nombres.push(nombre);
     listaEstaciones.appendChild(new Option(nombre));
   }
-}
+}//esta función pide las estaciones al backend y las mete en el selector de or y dest
 
 function crear(tipo, atributos){
   const elemento = document.createElementNS("http://www.w3.org/2000/svg", tipo);
@@ -54,6 +54,7 @@ function crear(tipo, atributos){
   return elemento;
 }
 
+//esto va a crear elementos del mapa, las líneas, las estaciones etc
 async function cargarMapa() {
   const resp = await fetch("/api/mapa");
   const datos = await resp.json(); // { estaciones: [{nombre, lat, lon, lineas}], lineas: {L1: [nombres]}, buses: [[a, b]] }
@@ -75,19 +76,19 @@ async function cargarMapa() {
       y: 50 + (latMax - n.lat) * escala
     };
   }
-
+  //tramos de bus
   for(const [desde, hasta] of datos.buses){
     const p1 = posiciones[desde];
     const p2 = posiciones[hasta];
     capaBordeBuses.appendChild(crear("line", { class: "borde bus", x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y }))
     capaBuses.appendChild(crear("line", { class: "tramo bus", x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y }));
   }
-
+  //líneas de metro
   for(const id in datos.lineas){
     const puntos = datos.lineas[id].map(p => posiciones[p].x + "," + posiciones[p].y).join(" ");
     capaLineas.appendChild(crear("polyline", { class: "tramo " + id.toLowerCase(), points: puntos }));
   }
-
+  //estaciones
   for(const estacion of datos.estaciones){
     const nombre = estacion.nombre;
     const clase = estacion.lineas.length === 1 ? "estacion " + estacion.lineas[0].toLowerCase() : "estacion";
@@ -116,7 +117,7 @@ async function cargarMapa() {
     
   }
 }
-
+//esto es para que se pueda elegir desde el mapa las estaciones
 function elegirEstacion(nombre){
   if(!origenes.value){
     origenes.value = nombre;
@@ -157,7 +158,7 @@ function limpiarRuta(){
   }
   marcar();
 }
-
+//pinta laa ruta en el mapa
 function dibujarRuta(ruta){
   limpiarRuta();
 
@@ -172,7 +173,7 @@ function dibujarRuta(ruta){
   }
   marcar();
 }
-
+//en la parte de la derecha se pone la ruta q resulta en texto
 function limpiarCamino(ruta){
   const nombres = {bus:"Bus",pie:"Calle"};
   const lineas = [];
@@ -197,7 +198,7 @@ function limpiarCamino(ruta){
   }
   return lineas.join("\n");
 }
-
+//se busca la ruta y comprueba estaciones
 botonBuscar.addEventListener("click", async () => {
   if (!origenes.value || !destinos.value) {
     resultado.textContent = "Elige origen y destino";
@@ -213,7 +214,7 @@ botonBuscar.addEventListener("click", async () => {
     return;
   }
   if (origen === destino) {
-    resultado.textContent = "El origen y el destino tienen que ser distintos"; // TODO: Igual no permitir que los dos sean iguales en vez de mostrar esto
+    resultado.textContent = "El origen y el destino tienen que ser distintos";
     return;
   }
 
@@ -235,7 +236,7 @@ botonBuscar.addEventListener("click", async () => {
   resultado.textContent =`${limpiarCamino(datos)}\nTotal: ${Math.round(datos.coste/60)} min`;
 });
 
-botonLimpiar.addEventListener("click", () => {/*Para limpiar, que me pone nervioso probar sin limpiarlo rápido */
+botonLimpiar.addEventListener("click", () => {/*Para limpiar el selector */
   origenes.value = "";
   destinos.value = "";
   check_accesibilidad.checked = false;
@@ -246,12 +247,13 @@ botonLimpiar.addEventListener("click", () => {/*Para limpiar, que me pone nervio
 origenes.addEventListener("input", marcar);
 destinos.addEventListener("input", marcar);
 
+//reloj de la hora de monnterrey
 function reloj() {
   const now = new Date();
   const horamej= now.toLocaleTimeString('es-MX', { timeZone: 'America/Monterrey', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
   document.querySelector('.reloj').textContent = horamej;
 }
-
+//carga todo en la página
 cargarEstaciones();
 cargarMapa();
 reloj();
