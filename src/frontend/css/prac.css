@@ -23,7 +23,7 @@ body {
   transform: translate(-50%, -50%);
   font-size: 35px;
   color: rgb(9, 114, 250);
-  font-family: 'BBH Bogle', sans-serif;
+  font-family: 'Noto Sans Display', sans-serif;
 }/*el texto de bienvenida*/
 .lineah{
   position: absolute;
@@ -61,7 +61,7 @@ body {
   padding: 20px;
   color: rgb(245, 18, 18);
   font-size: 25px;
-  font-family: 'BBH Bogle', sans-serif;
+  font-family: 'Noto Sans Display', sans-serif;
   box-sizing: border-box;
   backdrop-filter: blur(10px);
 }/*recuadro para la info(el de la izquierda), abajo es el estilo del texto de la info*/
@@ -86,7 +86,7 @@ body {
   padding: 20px;
   color: rgb(245, 18, 18);
   font-size: 25px;
-  font-family: 'BBH Bogle', sans-serif;
+  font-family: 'Noto Sans Display', sans-serif;
   box-sizing: border-box;
   backdrop-filter: blur(10px);
 }/*recuadro de la derecha*/
@@ -101,7 +101,7 @@ body {
   padding: 16px 20px; 
   color: rgb(245, 18, 18);
   font-size: 25px;
-  font-family: 'BBH Bogle', sans-serif;
+  font-family: 'Noto Sans Display', sans-serif;
   box-sizing: border-box;
   backdrop-filter: blur(10px);
   display: flex;
@@ -241,7 +241,7 @@ body {
   background-color: rgba(156, 143, 143, 0.1);
   color: rgb(156, 34, 23);
   font-size: 25px;
-  font-family: 'BBH Bogle', sans-serif;
+  font-family: 'Noto Sans Display', sans-serif;
   cursor: pointer;
   width: 100%;
   box-sizing: border-box;
@@ -254,7 +254,7 @@ body {
   background-color: rgba(75, 94, 214, 0.1);
   color: rgb(250, 9, 9);
   font-size: 25px;
-  font-family: 'BBH Bogle', sans-serif;
+  font-family: 'Noto Sans Display', sans-serif;
   cursor: pointer;
 }
 .boton:hover{
