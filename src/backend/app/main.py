@@ -3,7 +3,8 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 
-from .grafo import cargar_grafo,calcular_ruta,cargar_mapa,cargar_nombres
+from .grafo import cargar_grafo,cargar_mapa,cargar_nombres
+from .algoritmo import calcular_ruta
 
 # da la api para el frontend
 
